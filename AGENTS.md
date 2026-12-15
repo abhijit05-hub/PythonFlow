@@ -36,3 +36,45 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+# PythonFlow - Project Instructions
+
+## Project overview
+PythonFlow is a cross-platform Python micro-learning platform.
+
+Its learning experience combines short video lessons, structured curriculum,
+quizzes, coding challenges, AI tutoring and gamification.
+
+## Current technology
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide React
+
+## Development rules
+1. Use TypeScript for all React components.
+2. Prefer reusable components over duplicated UI.
+3. Keep components small and understandable.
+4. Use responsive layouts for mobile, tablet and desktop.
+5. Use Lucide React for icons.
+6. Maintain the existing dark-first design system.
+7. Do not introduce unnecessary dependencies.
+8. Do not hardcode secrets or API keys.
+9. Do not claim that sample data is connected to a backend.
+10. Keep existing functionality working when adding features.
+
+## Design direction
+- Dark navy background.
+- Violet and cyan accents.
+- Clean, modern learning dashboard.
+- Rounded cards and subtle borders.
+- Clear typography and readable code.
+- Accessible buttons and navigation.
+
+## Quality checks
+Before completing a feature:
+- Run npm run lint.
+- Run npm run build.
+- Check mobile responsiveness.
+- Explain files changed and how to test the feature.
