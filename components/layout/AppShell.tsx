@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
@@ -9,14 +10,19 @@ interface AppShellProps {
 }
 
 export default function AppShell({ children }: AppShellProps) {
-  const [active, setActive] = useState("Overview");
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const active = {
+    "/": "Overview",
+    "/learn": "Learn",
+    "/practice": "Practice",
+    "/compete": "Compete",
+    "/profile": "Profile",
+  }[pathname] ?? "Overview";
 
   return (
     <main className="app">
       <Sidebar
-        active={active}
-        setActive={setActive}
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
       />

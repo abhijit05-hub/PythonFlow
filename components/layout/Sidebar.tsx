@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -9,26 +11,23 @@ import {
 } from "lucide-react";
 
 interface SidebarProps {
-  active: string;
-  setActive: (value: string) => void;
   menuOpen: boolean;
   setMenuOpen: (value: boolean) => void;
 }
 
 const navItems = [
-  { name: "Overview", icon: Home },
-  { name: "Learn", icon: BookOpen },
-  { name: "Practice", icon: Code2 },
-  { name: "Compete", icon: Trophy },
-  { name: "Profile", icon: User },
+  { name: "Overview", href: "/", icon: Home },
+  { name: "Learn", href: "/learn", icon: BookOpen },
+  { name: "Practice", href: "/practice", icon: Code2 },
+  { name: "Compete", href: "/compete", icon: Trophy },
+  { name: "Profile", href: "/profile", icon: User },
 ];
 
 export default function Sidebar({
-  active,
-  setActive,
   menuOpen,
   setMenuOpen,
 }: SidebarProps) {
+  const pathname = usePathname();
   return (
     <>
       <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
@@ -47,17 +46,14 @@ export default function Sidebar({
         <nav>
           {navItems.map((item) => {
             const Icon = item.icon;
+            const isActive = pathname === item.href;
 
             return (
-              <button
+              <Link
                 key={item.name}
-                className={`nav-item ${
-                  active === item.name ? "active" : ""
-                }`}
-                onClick={() => {
-                  setActive(item.name);
-                  setMenuOpen(false);
-                }}
+                href={item.href}
+                className={`nav-item ${isActive ? "active" : ""}`}
+                onClick={() => setMenuOpen(false)}
               >
                 <Icon size={18} />
 
@@ -66,7 +62,7 @@ export default function Sidebar({
                 {item.name === "Learn" && (
                   <span className="nav-count">7</span>
                 )}
-              </button>
+              </Link>
             );
           })}
         </nav>
