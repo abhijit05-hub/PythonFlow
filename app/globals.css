@@ -947,3 +947,141 @@ button {
     grid-template-columns: 1fr;
   }
 }
+/* LEARN PAGE */
+
+.learn-hero {
+  padding: 38px;
+  margin-bottom: 35px;
+  border: 1px solid #34345d;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #1c2040, #17182e);
+}
+
+.learn-hero h1 {
+  margin: 15px 0;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -1.5px;
+}
+
+.learn-hero h1 span {
+  color: #a78bfa;
+}
+
+.learn-hero p {
+  max-width: 620px;
+  color: #a4acc8;
+  line-height: 1.8;
+}
+
+.learn-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 25px;
+  color: #c4b5fd;
+  font-size: 14px;
+}
+
+.learn-summary span,
+.curriculum-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.curriculum-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.curriculum-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px;
+  border: 1px solid #292e44;
+  border-radius: 18px;
+  background: #151c2e;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.curriculum-card:hover {
+  border-color: #8b70f5;
+  transform: translateY(-2px);
+}
+
+.curriculum-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #29234d;
+  color: #b8a5ff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.curriculum-info {
+  flex: 1;
+}
+
+.curriculum-info h3 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+.curriculum-info p {
+  margin-bottom: 13px;
+  color: #a4acc8;
+  font-size: 14px;
+}
+
+.curriculum-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #8e9ab9;
+  font-size: 12px;
+}
+
+.curriculum-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #7655e9;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.curriculum-upcoming {
+  color: #8992ad;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .learn-hero {
+    padding: 24px;
+  }
+
+  .curriculum-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .curriculum-info {
+    min-width: 0;
+  }
+
+  .curriculum-action,
+  .curriculum-upcoming {
+    margin-left: 77px;
+  }
+}
