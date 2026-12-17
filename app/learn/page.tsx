@@ -1,7 +1,7 @@
 import Link from "next/link";
 import AppShell from "@/components/layout/AppShell";
 import { curriculum } from "@/data/curriculum";
-import { BookOpen, Clock, Lock, PlayCircle } from "lucide-react";
+import { BookOpen, Clock, PlayCircle } from "lucide-react";
 
 export default function LearnPage() {
   const totalLessons = curriculum.reduce(
